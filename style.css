@@ -1,0 +1,125 @@
+body {
+  background: linear-gradient(to right, #6a1b9a, #d81b60); /* Purple to hot pink background */
+  font-family: 'Georgia', serif; /* Formal serif font */
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.birthdayCard {
+  width: 350px;
+  height: 500px;
+  margin: 0;
+  perspective: 1500px;
+  cursor: pointer;
+  transition: transform 1s;
+}
+
+.cardFront, .cardInside {
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  backface-visibility: hidden;
+  position: absolute;
+  transition: transform 1s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Front of the card */
+.cardFront {
+  background: linear-gradient(135deg, #8e24aa, #d500f9); /* Purple to pink */
+  color: #fff;
+  text-align: center;
+  z-index: 2;
+  transform: rotateY(0deg);
+}
+
+/* Inside of the card */
+.cardInside {
+  background: linear-gradient(135deg, #ff4081, #ab47bc); /* Soft pink to lavender */
+  color: #fff;
+  transform: rotateY(180deg);
+  padding: 30px 20px;
+}
+
+/* Formal letter styling */
+.happy {
+  font-size: 2em;
+  margin-bottom: 20px;
+  color: #fffbe0;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px #000;
+  text-align: center;
+}
+
+.back {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #fff;
+  text-align: center;
+  text-shadow: 1px 1px 2px #000;
+}
+
+/* Formal Greeting and Message */
+.greeting {
+  font-size: 1.3em;
+  font-weight: bold;
+  color: #fff;
+  text-align: left; /* Left align greeting */
+  margin-top: 20px;
+}
+
+.bodyMessage {
+  font-size: 1.1em;
+  color: #fff;
+  text-align: left; /* Left align body text */
+  margin: 20px 0;
+  line-height: 1.6;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* Signature */
+.signature {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #ffeaa7;
+  text-align: right; /* Right align signature */
+  margin-top: 40px;
+  padding-right: 20px;
+}
+
+/* Image styling */
+.image img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 4px solid #fff;
+}
+
+/* Flip effect */
+.birthdayCard:hover .cardFront {
+  transform: rotateY(-180deg); /* Rotate the front like a book */
+}
+
+.birthdayCard:hover .cardInside {
+  transform: rotateY(0deg); /* Reveal the inside */
+}
+
+.birthdayCard.flipped .cardFront {
+  transform: rotateY(-180deg);
+}
+
+.birthdayCard.flipped .cardInside {
+  transform: rotateY(0deg);
+}
